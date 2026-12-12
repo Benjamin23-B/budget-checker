@@ -1,0 +1,1639 @@
+{
+  "csvs": {
+    "marketing_requests.csv": {
+      "file": "marketing_requests.csv",
+      "row_count": 500,
+      "columns": [
+        "case_id",
+        "campaign_id",
+        "question",
+        "as_of",
+        "decision_deadline",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "outcome_value_usd",
+        "incentive_cost_usd",
+        "secondary_metric",
+        "secondary_operator",
+        "secondary_limit_pct"
+      ],
+      "null_counts": {
+        "case_id": 0,
+        "campaign_id": 0,
+        "question": 0,
+        "as_of": 0,
+        "decision_deadline": 0,
+        "budget_usd": 0,
+        "objective": 0,
+        "success_event": 0,
+        "outcome_value_usd": 464,
+        "incentive_cost_usd": 490,
+        "secondary_metric": 0,
+        "secondary_operator": 0,
+        "secondary_limit_pct": 0
+      },
+      "sample_unique_counts_capped_50": {
+        "case_id": 50,
+        "campaign_id": 30,
+        "question": 50,
+        "as_of": 50,
+        "decision_deadline": 50,
+        "budget_usd": 18,
+        "objective": 3,
+        "success_event": 30,
+        "outcome_value_usd": 2,
+        "incentive_cost_usd": 9,
+        "secondary_metric": 33,
+        "secondary_operator": 2,
+        "secondary_limit_pct": 16
+      },
+      "sample_row_0": {
+        "case_id": "case_36",
+        "campaign_id": "campaign_02",
+        "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+        "as_of": "2026-12-16",
+        "decision_deadline": "2026-12-19",
+        "budget_usd": "125",
+        "objective": "net_value",
+        "success_event": "net_fulfilled_featured_apple_unit",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "late_gift_fulfillment_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "6"
+      },
+      "sample_row_1": {
+        "case_id": "case_37",
+        "campaign_id": "campaign_21",
+        "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+        "as_of": "2026-10-15",
+        "decision_deadline": "2026-10-19",
+        "budget_usd": "130",
+        "objective": "cost_per_outcome",
+        "success_event": "fulfilled_first_app_order_from_new_install",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "seven_day_uninstall_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "10"
+      }
+    },
+    "sample_marketing_requests.csv": {
+      "file": "sample_marketing_requests.csv",
+      "row_count": 37,
+      "columns": [
+        "case_id",
+        "campaign_id",
+        "question",
+        "as_of",
+        "decision_deadline",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "outcome_value_usd",
+        "incentive_cost_usd",
+        "secondary_metric",
+        "secondary_operator",
+        "secondary_limit_pct"
+      ],
+      "null_counts": {
+        "case_id": 0,
+        "campaign_id": 0,
+        "question": 0,
+        "as_of": 0,
+        "decision_deadline": 0,
+        "budget_usd": 0,
+        "objective": 0,
+        "success_event": 0,
+        "outcome_value_usd": 35,
+        "incentive_cost_usd": 37,
+        "secondary_metric": 0,
+        "secondary_operator": 0,
+        "secondary_limit_pct": 0
+      },
+      "sample_unique_counts_capped_50": {
+        "case_id": 37,
+        "campaign_id": 30,
+        "question": 37,
+        "as_of": 36,
+        "decision_deadline": 36,
+        "budget_usd": 24,
+        "objective": 3,
+        "success_event": 30,
+        "outcome_value_usd": 2,
+        "incentive_cost_usd": 0,
+        "secondary_metric": 30,
+        "secondary_operator": 2,
+        "secondary_limit_pct": 19
+      },
+      "sample_row_0": {
+        "case_id": "case_01",
+        "campaign_id": "campaign_03",
+        "question": "Boston's cheaper Starbucks video is on the booking list and Seattle has a video and a text ad under review. Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff. Explain why the pending Seattle text result cannot change today's booking, then propose a single opening-shot test with a timestamp. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+        "as_of": "2026-06-05",
+        "decision_deadline": "2026-06-07",
+        "budget_usd": "180.0",
+        "objective": "cost_per_outcome",
+        "success_event": "first_fulfilled_attributed_app_order",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "seven_day_uninstall_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "10.0"
+      },
+      "sample_row_1": {
+        "case_id": "case_02",
+        "campaign_id": "campaign_01",
+        "question": "An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet. Find the delivery those requests came from and check whether that audience can be booked. Put together the New York and Chicago allocation with the $171 on hand and show why the city name alone gives the wrong answer. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+        "as_of": "2026-01-17",
+        "decision_deadline": "2026-01-20",
+        "budget_usd": "171.0",
+        "objective": "cost_per_outcome",
+        "success_event": "confirmed_eligible_kit_request",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "kit_request_rejection_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "8"
+      }
+    },
+    "sample_output.csv": {
+      "file": "sample_output.csv",
+      "row_count": 37,
+      "columns": [
+        "case_id",
+        "allocations_json",
+        "unallocated_budget_usd",
+        "decision_metrics_json",
+        "creative_recommendations_json",
+        "comparisons_json",
+        "evidence_refs_json",
+        "rationale"
+      ],
+      "null_counts": {
+        "case_id": 0,
+        "allocations_json": 0,
+        "unallocated_budget_usd": 0,
+        "decision_metrics_json": 0,
+        "creative_recommendations_json": 0,
+        "comparisons_json": 0,
+        "evidence_refs_json": 0,
+        "rationale": 0
+      },
+      "sample_unique_counts_capped_50": {
+        "case_id": 37,
+        "allocations_json": 36,
+        "unallocated_budget_usd": 21,
+        "decision_metrics_json": 37,
+        "creative_recommendations_json": 7,
+        "comparisons_json": 8,
+        "evidence_refs_json": 37,
+        "rationale": 37
+      },
+      "sample_row_0": {
+        "case_id": "case_01",
+        "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"allocation_usd\":55},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"allocation_usd\":110}]",
+        "unallocated_budget_usd": "15",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_110\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":12.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_29\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}}]",
+        "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"reference\":\"00:03\u201300:04\",\"proposed_change\":\"Open with the phone shot and the on-screen line \u201cOrder ahead in the app.\u201d\",\"reason\":\"The phone shot gives viewers a clear next step. Test it up front and measure completed orders.\",\"source_id\":\"video-segment_02\"}]",
+        "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_01\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video attached versus text only\"],\"held_fixed\":[\"copy\",\"CTA\",\"offer\",\"audience\",\"placement\",\"spend\"],\"finding\":\"Video was cheaper at $6 per fulfilled order, but 12% uninstalls missed the 10% limit. Text passed at 4% and cost $9 per order.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"order ahead shown first\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per fulfilled first order and seven-day uninstalls stay at or below 10% after both arms settle.\"}]",
+        "evidence_refs_json": "[{\"source_id\":\"case_01\",\"detail\":\"$180 remaining and 10% maximum uninstall rate\"},{\"source_id\":\"ab-test_01\",\"detail\":\"Boston video versus text comparison\"},{\"source_id\":\"outcome-report_02\",\"detail\":\"Video produced 12 qualifying Boston orders\"},{\"source_id\":\"secondary-report_01\",\"detail\":\"Boston video had 3 uninstalls from 25 reviewed installs\"},{\"source_id\":\"outcome-report_04\",\"detail\":\"Text produced 8 qualifying Boston orders\"},{\"source_id\":\"secondary-report_02\",\"detail\":\"Boston text had 1 uninstall from 25 reviewed installs\"},{\"source_id\":\"ad-limit_01\",\"detail\":\"Boston text is capped at $55\"},{\"source_id\":\"outcome-report_06\",\"detail\":\"Video produced 15 qualifying Seattle orders\"},{\"source_id\":\"secondary-report_03\",\"detail\":\"Seattle video had 1 uninstall from 30 reviewed installs\"},{\"source_id\":\"secondary-report_04\",\"detail\":\"Seattle text uninstall count was pending\"},{\"source_id\":\"scope_29\",\"detail\":\"Seattle allocation limit is $110\"},{\"source_id\":\"video-segment_02\",\"detail\":\"Phone shot and \u201cOrder ahead in the app\u201d at 00:03\u201300:04\"},{\"source_id\":\"delivery_04\",\"detail\":\"ad_12 ran in Seattle on May 31. $90 spent, 7,430 impressions, 151 clicks.\"}]",
+        "rationale": "Use Boston text. The video is cheaper per order but misses the uninstall limit. In Seattle, the text ad\u2019s uninstall report arrives Jun 8, a day late for this decision. Keep the Seattle video and try the order-ahead phone shot as its opener."
+      },
+      "sample_row_1": {
+        "case_id": "case_02",
+        "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_54\"},\"allocation_usd\":77},{\"ad_variant_id\":\"ad_04\",\"scope\":{\"scope_id\":\"scope_40\"},\"allocation_usd\":77}]",
+        "unallocated_budget_usd": "17",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":62.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.77,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true}},{\"ad_variant_id\":\"ad_03\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":58.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_03\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":65.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true}},{\"ad_variant_id\":\"ad_02\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":82.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":null}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":72.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":20.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_04\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":75.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":5.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true}},{\"ad_variant_id\":\"ad_02\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":68.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":19.23,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":52.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.74,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":5.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true}},{\"ad_variant_id\":\"ad_04\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":82.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":null}},{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":79.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":11.11,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":false}}]",
+        "creative_recommendations_json": "[]",
+        "comparisons_json": "[]",
+        "evidence_refs_json": "[{\"source_id\":\"case_02\",\"detail\":\"Lower cost per confirmed eligible kit request. The budget is $171 and the evidence cutoff is Jan 17.\"},{\"source_id\":\"scope_40\",\"detail\":\"Eligible placement in Chicago. Spend cap $77.\"},{\"source_id\":\"outcome-report_36\",\"detail\":\"Chicago qualifying outcome report for ad_01\"},{\"source_id\":\"secondary-report_21\",\"detail\":\"Kit request rejection rate was 1 of 14 over 3 days.\"},{\"source_id\":\"outcome-report_38\",\"detail\":\"Chicago qualifying outcome report for ad_03\"},{\"source_id\":\"secondary-report_22\",\"detail\":\"Kit request rejection rate was 1 of 11 over 3 days.\"},{\"source_id\":\"scope_54\",\"detail\":\"Eligible placement in New York City. Spend cap $77.\"},{\"source_id\":\"outcome-report_16\",\"detail\":\"New York City qualifying outcome report for ad_03\"},{\"source_id\":\"secondary-report_10\",\"detail\":\"Kit request rejection rate was 1 of 14 over 3 days.\"},{\"source_id\":\"outcome-report_34\",\"detail\":\"Chicago qualifying outcome report for ad_02\"},{\"source_id\":\"secondary-report_19\",\"detail\":\"Kit request rejection rate is pending. Expected Jan 18.\"},{\"source_id\":\"outcome-report_30\",\"detail\":\"Chicago qualifying outcome report for ad_05\"},{\"source_id\":\"secondary-report_17\",\"detail\":\"Kit request rejection rate was 5 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_32\",\"detail\":\"Chicago qualifying outcome report for ad_04\"},{\"source_id\":\"secondary-report_18\",\"detail\":\"Kit request rejection rate was 1 of 20 over 3 days.\"},{\"source_id\":\"outcome-report_10\",\"detail\":\"New York City qualifying outcome report for ad_02\"},{\"source_id\":\"secondary-report_06\",\"detail\":\"Kit request rejection rate was 5 of 26 over 3 days.\"},{\"source_id\":\"outcome-report_12\",\"detail\":\"New York City qualifying outcome report for ad_05\"},{\"source_id\":\"secondary-report_07\",\"detail\":\"Kit request rejection rate was 1 of 20 over 3 days.\"},{\"source_id\":\"outcome-report_14\",\"detail\":\"New York City qualifying outcome report for ad_04\"},{\"source_id\":\"secondary-report_08\",\"detail\":\"Kit request rejection rate is pending. Expected Jan 18.\"},{\"source_id\":\"outcome-report_18\",\"detail\":\"New York City qualifying outcome report for ad_01\"},{\"source_id\":\"secondary-report_11\",\"detail\":\"Kit request rejection rate was 1 of 9 over 3 days.\"},{\"source_id\":\"delivery_06\",\"detail\":\"ad_05 ran in New York City on Jan 6 and spent $52.\"},{\"source_id\":\"delivery_16\",\"detail\":\"ad_04 ran in Chicago on Jan 6 and spent $75.\"},{\"source_id\":\"delivery_20\",\"detail\":\"ad_03 ran in Chicago on Jan 5. $63 spent, 3,964 impressions, 106 clicks.\"}]",
+        "rationale": "Chicago\u2019s 30-request line came from an ineligible audience. Use ad_04 there, with 19 eligible requests and a 5% rejection rate. Keep the approved New York placement."
+      }
+    },
+    "output.csv": {
+      "file": "output.csv",
+      "row_count": 0,
+      "columns": [
+        "case_id",
+        "allocations_json",
+        "unallocated_budget_usd",
+        "decision_metrics_json",
+        "creative_recommendations_json",
+        "comparisons_json",
+        "evidence_refs_json",
+        "rationale"
+      ],
+      "null_counts": {
+        "case_id": 0,
+        "allocations_json": 0,
+        "unallocated_budget_usd": 0,
+        "decision_metrics_json": 0,
+        "creative_recommendations_json": 0,
+        "comparisons_json": 0,
+        "evidence_refs_json": 0,
+        "rationale": 0
+      },
+      "sample_unique_counts_capped_50": {
+        "case_id": 0,
+        "allocations_json": 0,
+        "unallocated_budget_usd": 0,
+        "decision_metrics_json": 0,
+        "creative_recommendations_json": 0,
+        "comparisons_json": 0,
+        "evidence_refs_json": 0,
+        "rationale": 0
+      },
+      "sample_row_0": null,
+      "sample_row_1": null
+    }
+  },
+  "sqlite_dbs": {
+    "ab_tests.sqlite": {
+      "file": "ab_tests.sqlite",
+      "tables": {
+        "ab_tests": {
+          "type": "table",
+          "row_count": 210,
+          "columns": [
+            {
+              "cid": 0,
+              "name": "comparison_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 1
+            },
+            {
+              "cid": 1,
+              "name": "arm_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 2
+            },
+            {
+              "cid": 2,
+              "name": "delivery_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 3
+            },
+            {
+              "cid": 3,
+              "name": "assignment_method",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 4,
+              "name": "changed_element",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 5,
+              "name": "held_fixed",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 6,
+              "name": "reported_on",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            }
+          ],
+          "foreign_keys": [],
+          "indexes": [
+            {
+              "seq": 0,
+              "name": "sqlite_autoindex_ab_tests_1",
+              "unique": 1,
+              "origin": "pk",
+              "partial": 0
+            }
+          ],
+          "column_stats": {
+            "comparison_id": {
+              "null_or_empty": 0,
+              "distinct_count": 98
+            },
+            "arm_id": {
+              "null_or_empty": 0,
+              "distinct_count": 2,
+              "distinct_values": [
+                "arm_01",
+                "arm_02"
+              ]
+            },
+            "delivery_id": {
+              "null_or_empty": 0,
+              "distinct_count": 210
+            },
+            "assignment_method": {
+              "null_or_empty": 0,
+              "distinct_count": 195
+            },
+            "changed_element": {
+              "null_or_empty": 0,
+              "distinct_count": 126
+            },
+            "held_fixed": {
+              "null_or_empty": 0,
+              "distinct_count": 118
+            },
+            "reported_on": {
+              "null_or_empty": 0,
+              "distinct_count": 66
+            }
+          },
+          "sample_rows": [
+            {
+              "comparison_id": "ab-test_01",
+              "arm_id": "arm_01",
+              "delivery_id": "delivery_01",
+              "assignment_method": "Arm A drew its control group at random from \u201cnew eligible iPhone customers\u201d. Starbucks ran this ad in Boston on 2026-05-26.",
+              "changed_element": "This is the Starbucks control in Boston. The caption opens with \u201cOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\u201d The button reads \u201cInstall Now\u201d. Arm B contains the change. The attachment changed from video to text only.",
+              "held_fixed": "Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend. The Starbucks control ran on Facebook feed in Boston on 2026-05-26.",
+              "reported_on": "2026-06-03"
+            },
+            {
+              "comparison_id": "ab-test_01",
+              "arm_id": "arm_02",
+              "delivery_id": "delivery_02",
+              "assignment_method": "Arm B received a randomized share of \u201cnew eligible iPhone customers\u201d. Starbucks ran this ad in Boston on 2026-05-26.",
+              "changed_element": "This is the Starbucks treatment in Boston. The caption opens with \u201cOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\u201d The button reads \u201cInstall Now\u201d. The attachment changed from video to text only.",
+              "held_fixed": "Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend. The Starbucks treatment ran on Facebook feed in Boston on 2026-05-26.",
+              "reported_on": "2026-06-03"
+            },
+            {
+              "comparison_id": "ab-test_32",
+              "arm_id": "arm_01",
+              "delivery_id": "delivery_517",
+              "assignment_method": "Arm A drew its control group at random from \u201cadults in participating shops\u2019 pickup areas\u201d. CHAGEE ran this ad in Los Angeles on 2026-07-02.",
+              "changed_element": "This is the CHAGEE control in Los Angeles. The caption opens with \u201cWhich tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE\u2026\u201d The ad has no CTA label. Arm B contains the change. The product image changed in both cup composition and featured flavor.",
+              "held_fixed": "Both arms shared audience, placement, caption, and total arm spend. The CHAGEE control ran on Facebook feed in Los Angeles on 2026-07-02.",
+              "reported_on": "2026-07-12"
+            }
+          ]
+        }
+      }
+    },
+    "ad_limits.sqlite": {
+      "file": "ad_limits.sqlite",
+      "tables": {
+        "ad_limits": {
+          "type": "table",
+          "row_count": 792,
+          "columns": [
+            {
+              "cid": 0,
+              "name": "limit_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 1
+            },
+            {
+              "cid": 1,
+              "name": "scope_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 2,
+              "name": "ad_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 3,
+              "name": "max_spend_usd",
+              "type": "REAL",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 4,
+              "name": "remaining_capacity",
+              "type": "INTEGER",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 5,
+              "name": "effective_on",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 6,
+              "name": "reported_on",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 7,
+              "name": "reason",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            }
+          ],
+          "foreign_keys": [],
+          "indexes": [
+            {
+              "seq": 0,
+              "name": "sqlite_autoindex_ad_limits_1",
+              "unique": 1,
+              "origin": "pk",
+              "partial": 0
+            }
+          ],
+          "column_stats": {
+            "limit_id": {
+              "null_or_empty": 0,
+              "distinct_count": 792
+            },
+            "scope_id": {
+              "null_or_empty": 0,
+              "distinct_count": 324
+            },
+            "ad_id": {
+              "null_or_empty": 0,
+              "distinct_count": 94
+            },
+            "max_spend_usd": {
+              "null_or_empty": 0,
+              "distinct_count": 76
+            },
+            "remaining_capacity": {
+              "null_or_empty": 774,
+              "distinct_count": 2,
+              "distinct_values": [
+                null,
+                0,
+                12
+              ]
+            },
+            "effective_on": {
+              "null_or_empty": 0,
+              "distinct_count": 155
+            },
+            "reported_on": {
+              "null_or_empty": 0,
+              "distinct_count": 141
+            },
+            "reason": {
+              "null_or_empty": 0,
+              "distinct_count": 263
+            }
+          },
+          "sample_rows": [
+            {
+              "limit_id": "ad-limit_01",
+              "scope_id": "scope_110",
+              "ad_id": "ad_12",
+              "max_spend_usd": 55.0,
+              "remaining_capacity": 12,
+              "effective_on": "2026-06-05",
+              "reported_on": "2026-06-05",
+              "reason": "Boston operations cleared up to $55 of additional spend for this placement and variant."
+            },
+            {
+              "limit_id": "ad-limit_02",
+              "scope_id": "scope_114",
+              "ad_id": "ad_71",
+              "max_spend_usd": 0.0,
+              "remaining_capacity": null,
+              "effective_on": "2026-05-10",
+              "reported_on": "2026-05-10",
+              "reason": "The creative names the other market's parlour."
+            },
+            {
+              "limit_id": "ad-limit_03",
+              "scope_id": "scope_114",
+              "ad_id": "ad_74",
+              "max_spend_usd": 0.0,
+              "remaining_capacity": null,
+              "effective_on": "2026-05-10",
+              "reported_on": "2026-05-10",
+              "reason": "The creative names the other market's parlour."
+            }
+          ]
+        }
+      }
+    },
+    "ads.sqlite": {
+      "file": "ads.sqlite",
+      "tables": {
+        "ads": {
+          "type": "table",
+          "row_count": 221,
+          "columns": [
+            {
+              "cid": 0,
+              "name": "ad_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 1
+            },
+            {
+              "cid": 1,
+              "name": "campaign_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 2,
+              "name": "ad_copy",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 3,
+              "name": "cta",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 4,
+              "name": "media_path",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": "''",
+              "pk": 0
+            },
+            {
+              "cid": 5,
+              "name": "ad_source",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 6,
+              "name": "brand",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            }
+          ],
+          "foreign_keys": [],
+          "indexes": [
+            {
+              "seq": 0,
+              "name": "sqlite_autoindex_ads_2",
+              "unique": 1,
+              "origin": "u",
+              "partial": 0
+            },
+            {
+              "seq": 1,
+              "name": "sqlite_autoindex_ads_1",
+              "unique": 1,
+              "origin": "pk",
+              "partial": 0
+            }
+          ],
+          "column_stats": {
+            "ad_id": {
+              "null_or_empty": 0,
+              "distinct_count": 221
+            },
+            "campaign_id": {
+              "null_or_empty": 0,
+              "distinct_count": 30
+            },
+            "ad_copy": {
+              "null_or_empty": 3,
+              "distinct_count": 168
+            },
+            "cta": {
+              "null_or_empty": 18,
+              "distinct_count": 19
+            },
+            "media_path": {
+              "null_or_empty": 8,
+              "distinct_count": 81
+            },
+            "ad_source": {
+              "null_or_empty": 0,
+              "distinct_count": 2,
+              "distinct_values": [
+                "campaign",
+                "peer"
+              ]
+            },
+            "brand": {
+              "null_or_empty": 0,
+              "distinct_count": 40
+            }
+          },
+          "sample_rows": [
+            {
+              "ad_id": "ad_28",
+              "campaign_id": "campaign_06",
+              "ad_copy": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+              "cta": "Shop Now",
+              "media_path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+              "ad_source": "campaign",
+              "brand": "AT&T"
+            },
+            {
+              "ad_id": "ad_52",
+              "campaign_id": "campaign_11",
+              "ad_copy": "Discover the Calico Critters Red Roof Cozy Cottage\u2014your new home-sweet-home in Calico Village! \ud83c\udfe1\u2728",
+              "cta": "Shop now",
+              "media_path": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+              "ad_source": "campaign",
+              "brand": "Barnes & Noble"
+            },
+            {
+              "ad_id": "ad_121",
+              "campaign_id": "campaign_25",
+              "ad_copy": "Long distance sisters = saying yes to any excuse to be together \ud83e\udd79 Grateful she\u2019s always down for the adventure!!",
+              "cta": "Shop now",
+              "media_path": "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+              "ad_source": "campaign",
+              "brand": "JBL"
+            }
+          ]
+        }
+      }
+    },
+    "case_scopes.sqlite": {
+      "file": "case_scopes.sqlite",
+      "tables": {
+        "case_scopes": {
+          "type": "table",
+          "row_count": 1239,
+          "columns": [
+            {
+              "cid": 0,
+              "name": "scope_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 1
+            },
+            {
+              "cid": 1,
+              "name": "case_id",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 2,
+              "name": "country",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 3,
+              "name": "region",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 4,
+              "name": "audience",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 5,
+              "name": "platform",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 6,
+              "name": "channel",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 7,
+              "name": "device",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 8,
+              "name": "os",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 9,
+              "name": "language",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 10,
+              "name": "age_band",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 11,
+              "name": "eligible",
+              "type": "INTEGER",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 12,
+              "name": "max_spend_usd",
+              "type": "REAL",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            }
+          ],
+          "foreign_keys": [],
+          "indexes": [
+            {
+              "seq": 0,
+              "name": "sqlite_autoindex_case_scopes_1",
+              "unique": 1,
+              "origin": "pk",
+              "partial": 0
+            }
+          ],
+          "column_stats": {
+            "scope_id": {
+              "null_or_empty": 0,
+              "distinct_count": 1239
+            },
+            "case_id": {
+              "null_or_empty": 45,
+              "distinct_count": 537
+            },
+            "country": {
+              "null_or_empty": 0,
+              "distinct_count": 20
+            },
+            "region": {
+              "null_or_empty": 0,
+              "distinct_count": 63
+            },
+            "audience": {
+              "null_or_empty": 0,
+              "distinct_count": 225
+            },
+            "platform": {
+              "null_or_empty": 0,
+              "distinct_count": 6,
+              "distinct_values": [
+                "Facebook",
+                "Fanout",
+                "Google Ads",
+                "Instagram",
+                "LinkedIn",
+                "YouTube"
+              ]
+            },
+            "channel": {
+              "null_or_empty": 0,
+              "distinct_count": 16
+            },
+            "device": {
+              "null_or_empty": 0,
+              "distinct_count": 3,
+              "distinct_values": [
+                "desktop",
+                "mobile",
+                "tablet"
+              ]
+            },
+            "os": {
+              "null_or_empty": 0,
+              "distinct_count": 8,
+              "distinct_values": [
+                "Android",
+                "ChromeOS",
+                "Linux",
+                "Windows",
+                "iOS",
+                "iPadOS",
+                "macOS",
+                "web"
+              ]
+            },
+            "language": {
+              "null_or_empty": 2,
+              "distinct_count": 24
+            },
+            "age_band": {
+              "null_or_empty": 0,
+              "distinct_count": 20
+            },
+            "eligible": {
+              "null_or_empty": 45,
+              "distinct_count": 2,
+              "distinct_values": [
+                null,
+                0,
+                1
+              ]
+            },
+            "max_spend_usd": {
+              "null_or_empty": 593,
+              "distinct_count": 58
+            }
+          },
+          "sample_rows": [
+            {
+              "scope_id": "scope_01",
+              "case_id": "case_10",
+              "country": "KR",
+              "region": "Seoul",
+              "audience": "working professionals considering a foldable phone",
+              "platform": "Facebook",
+              "channel": "facebook_feed",
+              "device": "mobile",
+              "os": "iOS",
+              "language": "ko-KR",
+              "age_band": "25\u201344",
+              "eligible": 0,
+              "max_spend_usd": null
+            },
+            {
+              "scope_id": "scope_02",
+              "case_id": "case_06",
+              "country": "US",
+              "region": "United States",
+              "audience": "platform engineering leads",
+              "platform": "Facebook",
+              "channel": "facebook_feed",
+              "device": "mobile",
+              "os": "iOS",
+              "language": "en-US",
+              "age_band": "18+",
+              "eligible": 1,
+              "max_spend_usd": 74.0
+            },
+            {
+              "scope_id": "scope_03",
+              "case_id": "case_30",
+              "country": "SG",
+              "region": "Singapore",
+              "audience": "internal developer-tooling and platform engineering teams",
+              "platform": "Facebook",
+              "channel": "facebook_feed",
+              "device": "desktop",
+              "os": "web",
+              "language": "en-SG",
+              "age_band": "25\u201349",
+              "eligible": 0,
+              "max_spend_usd": null
+            }
+          ]
+        }
+      }
+    },
+    "delivery_report.sqlite": {
+      "file": "delivery_report.sqlite",
+      "tables": {
+        "delivery_report": {
+          "type": "table",
+          "row_count": 2155,
+          "columns": [
+            {
+              "cid": 0,
+              "name": "delivery_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 1
+            },
+            {
+              "cid": 1,
+              "name": "scope_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 2,
+              "name": "delivery_date",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 3,
+              "name": "impressions",
+              "type": "INTEGER",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 4,
+              "name": "clicks",
+              "type": "INTEGER",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 5,
+              "name": "interactions",
+              "type": "INTEGER",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 6,
+              "name": "video_starts",
+              "type": "INTEGER",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 7,
+              "name": "spend_usd",
+              "type": "REAL",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 8,
+              "name": "ad_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            }
+          ],
+          "foreign_keys": [],
+          "indexes": [
+            {
+              "seq": 0,
+              "name": "sqlite_autoindex_delivery_report_1",
+              "unique": 1,
+              "origin": "pk",
+              "partial": 0
+            }
+          ],
+          "column_stats": {
+            "delivery_id": {
+              "null_or_empty": 0,
+              "distinct_count": 2155
+            },
+            "scope_id": {
+              "null_or_empty": 0,
+              "distinct_count": 1236
+            },
+            "delivery_date": {
+              "null_or_empty": 0,
+              "distinct_count": 344
+            },
+            "impressions": {
+              "null_or_empty": 0,
+              "distinct_count": 1976
+            },
+            "clicks": {
+              "null_or_empty": 0,
+              "distinct_count": 1360
+            },
+            "interactions": {
+              "null_or_empty": 0,
+              "distinct_count": 1449
+            },
+            "video_starts": {
+              "null_or_empty": 1252,
+              "distinct_count": 758
+            },
+            "spend_usd": {
+              "null_or_empty": 0,
+              "distinct_count": 962
+            },
+            "ad_id": {
+              "null_or_empty": 0,
+              "distinct_count": 221
+            }
+          },
+          "sample_rows": [
+            {
+              "delivery_id": "delivery_01",
+              "scope_id": "scope_110",
+              "delivery_date": "2026-05-26",
+              "impressions": 6400,
+              "clicks": 168,
+              "interactions": 245,
+              "video_starts": 1040,
+              "spend_usd": 72.0,
+              "ad_id": "ad_13"
+            },
+            {
+              "delivery_id": "delivery_02",
+              "scope_id": "scope_110",
+              "delivery_date": "2026-05-26",
+              "impressions": 6400,
+              "clicks": 132,
+              "interactions": 164,
+              "video_starts": null,
+              "spend_usd": 72.0,
+              "ad_id": "ad_12"
+            },
+            {
+              "delivery_id": "delivery_03",
+              "scope_id": "scope_29",
+              "delivery_date": "2026-05-27",
+              "impressions": 7550,
+              "clicks": 193,
+              "interactions": 271,
+              "video_starts": 1180,
+              "spend_usd": 90.0,
+              "ad_id": "ad_13"
+            }
+          ]
+        }
+      }
+    },
+    "outcome_reports.sqlite": {
+      "file": "outcome_reports.sqlite",
+      "tables": {
+        "outcome_reports": {
+          "type": "table",
+          "row_count": 4571,
+          "columns": [
+            {
+              "cid": 0,
+              "name": "report_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 1
+            },
+            {
+              "cid": 1,
+              "name": "delivery_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 2,
+              "name": "event",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 3,
+              "name": "stage",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 4,
+              "name": "count",
+              "type": "INTEGER",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 5,
+              "name": "reported_on",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 6,
+              "name": "settles_on",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 7,
+              "name": "measurement_definition",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            }
+          ],
+          "foreign_keys": [],
+          "indexes": [
+            {
+              "seq": 0,
+              "name": "sqlite_autoindex_outcome_reports_2",
+              "unique": 1,
+              "origin": "u",
+              "partial": 0
+            },
+            {
+              "seq": 1,
+              "name": "sqlite_autoindex_outcome_reports_1",
+              "unique": 1,
+              "origin": "pk",
+              "partial": 0
+            }
+          ],
+          "column_stats": {
+            "report_id": {
+              "null_or_empty": 0,
+              "distinct_count": 4571
+            },
+            "delivery_id": {
+              "null_or_empty": 0,
+              "distinct_count": 2155
+            },
+            "event": {
+              "null_or_empty": 0,
+              "distinct_count": 82
+            },
+            "stage": {
+              "null_or_empty": 0,
+              "distinct_count": 2,
+              "distinct_values": [
+                "funnel",
+                "outcome"
+              ]
+            },
+            "count": {
+              "null_or_empty": 62,
+              "distinct_count": 861
+            },
+            "reported_on": {
+              "null_or_empty": 0,
+              "distinct_count": 492
+            },
+            "settles_on": {
+              "null_or_empty": 4509,
+              "distinct_count": 57
+            },
+            "measurement_definition": {
+              "null_or_empty": 4049,
+              "distinct_count": 166
+            }
+          },
+          "sample_rows": [
+            {
+              "report_id": "outcome-report_01",
+              "delivery_id": "delivery_01",
+              "event": "attributed_new_install",
+              "stage": "funnel",
+              "count": 25,
+              "reported_on": "2026-05-29",
+              "settles_on": null,
+              "measurement_definition": null
+            },
+            {
+              "report_id": "outcome-report_02",
+              "delivery_id": "delivery_01",
+              "event": "first_fulfilled_attributed_app_order",
+              "stage": "outcome",
+              "count": 12,
+              "reported_on": "2026-05-29",
+              "settles_on": null,
+              "measurement_definition": null
+            },
+            {
+              "report_id": "outcome-report_03",
+              "delivery_id": "delivery_02",
+              "event": "attributed_new_install",
+              "stage": "funnel",
+              "count": 25,
+              "reported_on": "2026-05-29",
+              "settles_on": null,
+              "measurement_definition": null
+            }
+          ]
+        }
+      }
+    },
+    "secondary_reports.sqlite": {
+      "file": "secondary_reports.sqlite",
+      "tables": {
+        "secondary_reports": {
+          "type": "table",
+          "row_count": 2193,
+          "columns": [
+            {
+              "cid": 0,
+              "name": "report_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 1
+            },
+            {
+              "cid": 1,
+              "name": "delivery_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 2,
+              "name": "metric",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 3,
+              "name": "numerator",
+              "type": "INTEGER",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 4,
+              "name": "denominator",
+              "type": "INTEGER",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 5,
+              "name": "window_days",
+              "type": "INTEGER",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 6,
+              "name": "reported_on",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 7,
+              "name": "settles_on",
+              "type": "TEXT",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            }
+          ],
+          "foreign_keys": [],
+          "indexes": [
+            {
+              "seq": 0,
+              "name": "sqlite_autoindex_secondary_reports_2",
+              "unique": 1,
+              "origin": "u",
+              "partial": 0
+            },
+            {
+              "seq": 1,
+              "name": "sqlite_autoindex_secondary_reports_1",
+              "unique": 1,
+              "origin": "pk",
+              "partial": 0
+            }
+          ],
+          "column_stats": {
+            "report_id": {
+              "null_or_empty": 0,
+              "distinct_count": 2193
+            },
+            "delivery_id": {
+              "null_or_empty": 0,
+              "distinct_count": 2096
+            },
+            "metric": {
+              "null_or_empty": 0,
+              "distinct_count": 61
+            },
+            "numerator": {
+              "null_or_empty": 77,
+              "distinct_count": 117
+            },
+            "denominator": {
+              "null_or_empty": 0,
+              "distinct_count": 617
+            },
+            "window_days": {
+              "null_or_empty": 0,
+              "distinct_count": 7,
+              "distinct_values": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "reported_on": {
+              "null_or_empty": 0,
+              "distinct_count": 431
+            },
+            "settles_on": {
+              "null_or_empty": 2116,
+              "distinct_count": 39
+            }
+          },
+          "sample_rows": [
+            {
+              "report_id": "secondary-report_01",
+              "delivery_id": "delivery_01",
+              "metric": "seven_day_uninstall_rate",
+              "numerator": 3,
+              "denominator": 25,
+              "window_days": 7,
+              "reported_on": "2026-06-03",
+              "settles_on": null
+            },
+            {
+              "report_id": "secondary-report_02",
+              "delivery_id": "delivery_02",
+              "metric": "seven_day_uninstall_rate",
+              "numerator": 1,
+              "denominator": 25,
+              "window_days": 7,
+              "reported_on": "2026-06-03",
+              "settles_on": null
+            },
+            {
+              "report_id": "secondary-report_03",
+              "delivery_id": "delivery_03",
+              "metric": "seven_day_uninstall_rate",
+              "numerator": 1,
+              "denominator": 30,
+              "window_days": 7,
+              "reported_on": "2026-06-04",
+              "settles_on": null
+            }
+          ]
+        }
+      }
+    },
+    "video_segment_metrics.sqlite": {
+      "file": "video_segment_metrics.sqlite",
+      "tables": {
+        "video_segment_metrics": {
+          "type": "table",
+          "row_count": 594,
+          "columns": [
+            {
+              "cid": 0,
+              "name": "segment_report_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 1
+            },
+            {
+              "cid": 1,
+              "name": "delivery_id",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 2,
+              "name": "segment_start_ms",
+              "type": "INTEGER",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 3,
+              "name": "segment_end_ms",
+              "type": "INTEGER",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 4,
+              "name": "playbacks_at_start",
+              "type": "INTEGER",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 5,
+              "name": "playbacks_at_end",
+              "type": "INTEGER",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 6,
+              "name": "cta_clicks",
+              "type": "INTEGER",
+              "notnull": 0,
+              "dflt_value": null,
+              "pk": 0
+            },
+            {
+              "cid": 7,
+              "name": "reported_on",
+              "type": "TEXT",
+              "notnull": 1,
+              "dflt_value": null,
+              "pk": 0
+            }
+          ],
+          "foreign_keys": [],
+          "indexes": [
+            {
+              "seq": 0,
+              "name": "sqlite_autoindex_video_segment_metrics_1",
+              "unique": 1,
+              "origin": "pk",
+              "partial": 0
+            }
+          ],
+          "column_stats": {
+            "segment_report_id": {
+              "null_or_empty": 0,
+              "distinct_count": 594
+            },
+            "delivery_id": {
+              "null_or_empty": 0,
+              "distinct_count": 270
+            },
+            "segment_start_ms": {
+              "null_or_empty": 0,
+              "distinct_count": 79
+            },
+            "segment_end_ms": {
+              "null_or_empty": 0,
+              "distinct_count": 110
+            },
+            "playbacks_at_start": {
+              "null_or_empty": 0,
+              "distinct_count": 433
+            },
+            "playbacks_at_end": {
+              "null_or_empty": 0,
+              "distinct_count": 411
+            },
+            "cta_clicks": {
+              "null_or_empty": 0,
+              "distinct_count": 86
+            },
+            "reported_on": {
+              "null_or_empty": 0,
+              "distinct_count": 60
+            }
+          },
+          "sample_rows": [
+            {
+              "segment_report_id": "video-segment_01",
+              "delivery_id": "delivery_03",
+              "segment_start_ms": 0,
+              "segment_end_ms": 3000,
+              "playbacks_at_start": 1180,
+              "playbacks_at_end": 690,
+              "cta_clicks": 14,
+              "reported_on": "2026-05-28"
+            },
+            {
+              "segment_report_id": "video-segment_02",
+              "delivery_id": "delivery_03",
+              "segment_start_ms": 3000,
+              "segment_end_ms": 4000,
+              "playbacks_at_start": 690,
+              "playbacks_at_end": 580,
+              "cta_clicks": 36,
+              "reported_on": "2026-05-28"
+            },
+            {
+              "segment_report_id": "video-segment_03",
+              "delivery_id": "delivery_45",
+              "segment_start_ms": 0,
+              "segment_end_ms": 3100,
+              "playbacks_at_start": 567,
+              "playbacks_at_end": 390,
+              "cta_clicks": 10,
+              "reported_on": "2026-05-17"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "campaign_briefs": {
+    "count": 30,
+    "files": [
+      "amazon.md",
+      "amul.md",
+      "apple.md",
+      "att.md",
+      "barnes-and-noble.md",
+      "bose.md",
+      "cadbury.md",
+      "chagee.md",
+      "cursor.md",
+      "dailyobjects.md",
+      "draftkings.md",
+      "fanout.md",
+      "flipkart.md",
+      "github.md",
+      "hersheys.md",
+      "ikea.md",
+      "jbl.md",
+      "linkedin.md",
+      "lovable.md",
+      "nike.md",
+      "nvidia.md",
+      "postman.md",
+      "puma.md",
+      "ramp.md",
+      "red-bull.md",
+      "renault.md",
+      "samsung.md",
+      "starbucks.md",
+      "stripe.md",
+      "target.md"
+    ]
+  },
+  "media": {
+    "total_files": 88,
+    "extensions": {
+      ".mp4": 28,
+      ".jpg": 60
+    }
+  }
+}
