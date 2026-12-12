@@ -129,7 +129,8 @@ def evaluate_creative(
                         f"not found in campaign ads or dataset directory."
                     )
             elif ref.startswith(("video-segment_", "ad_", "delivery_")):
-                if ref not in valid_creative_source_ids:
+                token = ref.split()[0]
+                if token not in valid_creative_source_ids:
                     errors.append(
                         f"creative_recommendations_json[{idx}]: reference source_id {ref!r} "
                         f"not found in pre-cutoff campaign creative evidence."

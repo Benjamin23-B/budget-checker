@@ -178,18 +178,31 @@ class GeminiPlannerClient:
                 prompt_version=self.prompt_version,
             )
 
+    @staticmethod
+    def _clean_gemini_schema(obj: Any) -> Any:
+        if isinstance(obj, dict):
+            return {
+                k: GeminiPlannerClient._clean_gemini_schema(v)
+                for k, v in obj.items()
+                if k not in {"additionalProperties", "$schema"}
+            }
+        if isinstance(obj, list):
+            return [GeminiPlannerClient._clean_gemini_schema(item) for item in obj]
+        return obj
+
     def _invoke_gemini(self, user_prompt: str, system_prompt: str) -> tuple[PlannerLLMOutput, int, int, int]:
         from google import genai
         from google.genai import types
 
         client = genai.Client(api_key=self.api_key)
+        clean_schema = self._clean_gemini_schema(PlannerLLMOutput.model_json_schema())
         response = client.models.generate_content(
             model=self.model_name,
             contents=user_prompt,
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
                 response_mime_type="application/json",
-                response_schema=PlannerLLMOutput,
+                response_schema=clean_schema,
                 temperature=0.1,
             ),
         )
@@ -278,8 +291,12 @@ class GeminiPlannerClient:
                 )
             except Exception as exc:
                 last_error = f"{type(exc).__name__}: {exc}"
+                err_str = str(exc)
                 if attempt < total_attempts:
-                    time.sleep(0.5 * attempt)
+                    if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                        time.sleep(15.0 * attempt)
+                    else:
+                        time.sleep(0.5 * attempt)
 
         latency_sec = round(time.perf_counter() - start_time, 4)
         self._report_to_tracker(

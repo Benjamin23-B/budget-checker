@@ -465,13 +465,43 @@ class CampaignOrchestrator:
             input_payload=llm_payload,
         )
 
+        # Build valid video segment timestamp lookup per ad_id (normalized dash)
+        from code.creative.video_inspector import format_segment_range
+        valid_video_ranges: dict[str, set[str]] = {}
+        deliv_to_ad = {d.delivery_id: d.ad_id for d in deliveries}
+        for seg in video_segments:
+            ad_id_key = deliv_to_ad.get(seg.delivery_id)
+            if ad_id_key:
+                valid_video_ranges.setdefault(ad_id_key, set()).add(
+                    format_segment_range(seg.segment_start_ms, seg.segment_end_ms).replace("\u2013", "-")
+                )
+
         rationale = _build_deterministic_rationale(request, opt_result, completed_experiments)
         llm_evidence_refs: list[EvidenceRef] = []
         if llm_result.output is not None:
             if llm_result.output.rationale.strip():
                 rationale = llm_result.output.rationale.strip()
             if llm_result.output.creative_recommendations:
-                creative_recommendations = llm_result.output.creative_recommendations
+                validated_llm_recs: list[CreativeRecommendation] = []
+                for rec in llm_result.output.creative_recommendations:
+                    if rec.ad_variant_id is not None and rec.ad_variant_id not in ads_by_id:
+                        continue
+                    if rec.reference:
+                        norm_ref = rec.reference.strip().replace("\u2013", "-").replace("\u2014", "-")
+                        # If reference looks like a timestamp range, verify it against pre-cutoff video_segment_metrics
+                        if ":" in norm_ref and "-" in norm_ref:
+                            allowed = valid_video_ranges.get(rec.ad_variant_id or "", set())
+                            if norm_ref not in allowed:
+                                continue
+                    rec_source_id = getattr(rec, "source_id", None)
+                    if rec_source_id and rec_source_id not in evidence:
+                        if rec.ad_variant_id and rec.ad_variant_id in evidence:
+                            rec = rec.model_copy(update={"source_id": rec.ad_variant_id})
+                        else:
+                            rec = rec.model_copy(update={"source_id": None})
+                    validated_llm_recs.append(rec)
+                if validated_llm_recs:
+                    creative_recommendations = validated_llm_recs
             for proposed in llm_result.output.proposed_tests:
                 # Enforce proposed-test invariants & enrich with deterministic feasibility
                 design = build_proposed_test_design(
