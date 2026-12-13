@@ -294,7 +294,7 @@ class GeminiPlannerClient:
                 err_str = str(exc)
                 if attempt < total_attempts:
                     if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
-                        time.sleep(15.0 * attempt)
+                        time.sleep(2.0 * attempt)
                     else:
                         time.sleep(0.5 * attempt)
 

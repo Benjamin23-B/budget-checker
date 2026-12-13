@@ -1,19 +1,19 @@
 # Token Usage and Cost Analysis
 
 - **Run:** Full Dataset Run
-- **Generated (UTC):** 2026-12-12T19:43:06.317222+00:00
+- **Generated (UTC):** 2026-12-13T12:43:11.024962+00:00
 - **Total Requests in Run:** 500
-- **Total Model Calls:** 57
-- **Cache Hits:** 0
-- **Errors:** 57
-- **Total LLM Latency (sec):** 2591.771
+- **Total Model Calls:** 75
+- **Cache Hits:** 425
+- **Errors:** 75
+- **Total LLM Latency (sec):** 648.049
 
 ## Overall Totals and Per-Request Averages
 
 | Metric | Value |
 | --- | ---: |
 | Requests in Run | 500 |
-| Total Model Calls | 57 |
+| Total Model Calls | 75 |
 | Total Input Tokens | 0 |
 | Total Output Tokens | 0 |
 | Total Tokens | 0 |
@@ -25,7 +25,7 @@
 
 | Provider | Model Name | Calls | Cache Hits | Input Tokens | Output Tokens | Total Tokens | Input $/1M | Output $/1M | Estimated Cost (USD) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| google | gemini-2.5-flash | 57 | 0 | 0 | 0 | 0 | $0.30 | $2.50 | $0.000000 |
+| google | gemini-2.5-flash | 75 | 425 | 0 | 0 | 0 | $0.30 | $2.50 | $0.000000 |
 
 ## Notes
 

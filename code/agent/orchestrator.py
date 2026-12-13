@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from code.agent.evidence_manager import EvidenceManager
 from code.agent.llm_client import GeminiPlannerClient, LLMCallResult
+from code.config import DATASET_DIR
 from code.analytics.budget_optimizer import (
     BudgetOptimizationResult,
     optimize_budget,
@@ -29,8 +30,12 @@ from code.analytics.metrics import (
     build_decision_metric_item,
 )
 from code.analytics.objective_engine import compute_primary_metric
-from code.creative.copy_inspector import inspect_ad_copy
-from code.creative.creative_recommender import build_video_segment_recommendation
+from code.creative.copy_inspector import compare_ad_copy, inspect_ad_copy
+from code.creative.creative_recommender import (
+    build_copy_recommendation,
+    build_image_recommendation,
+    build_video_segment_recommendation,
+)
 from code.creative.image_inspector import inspect_image_asset
 from code.creative.video_inspector import inspect_video
 from code.observability.token_tracker import TokenTracker
@@ -211,12 +216,93 @@ def _build_deterministic_evidence_refs(
     return EvidenceManager.deduplicate_evidence_refs(refs)
 
 
+def _collect_pending_and_unavailable(
+    request: MarketingRequest,
+    decision_metrics: Sequence[DecisionMetricItem],
+    outcomes: Sequence[OutcomeReport],
+    secondary_reports: Sequence[SecondaryReport],
+    deliveries: Sequence[DeliveryRecord],
+    scopes_by_id: dict[str, CaseScope],
+) -> list[dict[str, Any]]:
+    """Collect explicit details for all pending or unavailable placement metrics."""
+    deliv_by_pair: dict[tuple[str, str], list[str]] = {}
+    for d in deliveries:
+        deliv_by_pair.setdefault((d.ad_id, d.scope_id), []).append(d.delivery_id)
+
+    sec_by_deliv: dict[str, list[SecondaryReport]] = {}
+    for s in secondary_reports:
+        sec_by_deliv.setdefault(s.delivery_id, []).append(s)
+
+    out_by_deliv: dict[str, list[OutcomeReport]] = {}
+    for o in outcomes:
+        out_by_deliv.setdefault(o.delivery_id, []).append(o)
+
+    items: list[dict[str, Any]] = []
+    for dm in decision_metrics:
+        pair = (dm.ad_variant_id, dm.scope.scope_id)
+        d_ids = deliv_by_pair.get(pair, [])
+        scope = scopes_by_id.get(dm.scope.scope_id)
+        region = scope.region if scope else dm.scope.scope_id
+
+        if dm.primary.status in ("pending", "unavailable"):
+            settles = sorted(
+                {
+                    o.settles_on.isoformat()
+                    for did in d_ids
+                    for o in out_by_deliv.get(did, [])
+                    if o.event == request.success_event and o.settles_on is not None
+                }
+            )
+            settles_str = settles[-1] if settles else None
+            after_deadline = bool(settles_str and settles_str > request.decision_deadline.isoformat())
+            items.append(
+                {
+                    "ad_id": dm.ad_variant_id,
+                    "scope_id": dm.scope.scope_id,
+                    "region": region,
+                    "metric_role": "primary",
+                    "metric_name": dm.primary.name,
+                    "status": dm.primary.status,
+                    "settles_on": settles_str,
+                    "settles_after_deadline": after_deadline,
+                }
+            )
+
+        if dm.secondary.status in ("pending", "unavailable"):
+            settles = sorted(
+                {
+                    s.settles_on.isoformat()
+                    for did in d_ids
+                    for s in sec_by_deliv.get(did, [])
+                    if s.metric == request.secondary_metric and s.settles_on is not None
+                }
+            )
+            settles_str = settles[-1] if settles else None
+            after_deadline = bool(settles_str and settles_str > request.decision_deadline.isoformat())
+            items.append(
+                {
+                    "ad_id": dm.ad_variant_id,
+                    "scope_id": dm.scope.scope_id,
+                    "region": region,
+                    "metric_role": "secondary",
+                    "metric_name": dm.secondary.name,
+                    "status": dm.secondary.status,
+                    "settles_on": settles_str,
+                    "settles_after_deadline": after_deadline,
+                }
+            )
+    return items
+
+
 def _build_deterministic_rationale(
     request: MarketingRequest,
     opt_result: BudgetOptimizationResult,
     completed_experiments: Sequence[CompletedExperimentAnalysis],
+    pending_unavailable: Sequence[dict[str, Any]] = (),
+    comparisons: Sequence[ComparisonItem] = (),
+    creative_recs: Sequence[CreativeRecommendation] = (),
 ) -> str:
-    """Construct a concise, grounded rationale when live LLM synthesis is disabled or unavailable."""
+    """Construct a concise, grounded rationale covering allocations, constraints, pending/unavailable evidence, and next steps."""
     parts: list[str] = []
     if opt_result.allocations:
         alloc_desc = ", ".join(
@@ -224,7 +310,9 @@ def _build_deterministic_rationale(
             for a in opt_result.allocations
         )
         parts.append(
-            f"Allocate ${opt_result.allocated_budget_usd:g} of ${request.budget_usd:g} to {alloc_desc}."
+            f"Allocate ${opt_result.allocated_budget_usd:g} of ${request.budget_usd:g} to {alloc_desc}, "
+            f"optimizing {request.objective} while meeting {request.secondary_metric} "
+            f"({request.secondary_operator} {request.secondary_limit_pct:g}%) as of {request.as_of.isoformat()}."
         )
     else:
         parts.append(
@@ -232,6 +320,22 @@ def _build_deterministic_rationale(
             f"confirmed primary outcome, and {request.secondary_metric} ({request.secondary_operator} "
             f"{request.secondary_limit_pct:g}%) requirements by {request.as_of.isoformat()}."
         )
+
+    if pending_unavailable:
+        pu_notes: list[str] = []
+        for item in pending_unavailable[:2]:
+            if item["status"] == "pending":
+                if item["settles_on"]:
+                    timing = "after decision deadline" if item["settles_after_deadline"] else "after cutoff"
+                    pu_notes.append(
+                        f"{item['ad_id']} in {item['region']} has pending {item['metric_name']} "
+                        f"(settles {item['settles_on']}, {timing})"
+                    )
+                else:
+                    pu_notes.append(f"{item['ad_id']} in {item['region']} has pending {item['metric_name']}")
+            else:
+                pu_notes.append(f"{item['ad_id']} in {item['region']} has unavailable {item['metric_name']}")
+        parts.append("Excluded unconfirmed placements: " + "; ".join(pu_notes) + ".")
 
     if opt_result.unallocated_budget_usd > 0 and opt_result.unallocated_reasons:
         reason_text = "; ".join(r.detail for r in opt_result.unallocated_reasons[:2])
@@ -241,8 +345,43 @@ def _build_deterministic_rationale(
 
     if completed_experiments:
         parts.append(completed_experiments[0].finding)
+    elif any(c.status == "proposed" for c in comparisons):
+        prop = next(c for c in comparisons if c.status == "proposed")
+        parts.append(f"Proposed follow-up test ({', '.join(prop.varied)}): {prop.decision_rule}")
+
+    if creative_recs:
+        rec = creative_recs[0]
+        ref_note = f" ({rec.reference})" if rec.reference else ""
+        parts.append(f"Creative next step for {rec.ad_variant_id or 'new variant'}{ref_note}: {rec.proposed_change}")
 
     return " ".join(parts)
+
+
+def _enrich_rationale_if_needed(
+    rationale: str,
+    pending_unavailable: Sequence[dict[str, Any]],
+) -> str:
+    """Ensure rationale explicitly notes any pending/unavailable evidence and settlement dates."""
+    if not pending_unavailable:
+        return rationale
+    lower = rationale.lower()
+    additions: list[str] = []
+    for item in pending_unavailable[:2]:
+        ad_id = item["ad_id"].lower()
+        status = item["status"]
+        settles = item.get("settles_on")
+        if status == "pending" and settles and settles not in rationale:
+            timing = "after the decision deadline" if item["settles_after_deadline"] else "after cutoff"
+            additions.append(
+                f"{item['ad_id']} ({item['region']}) {item['metric_name']} is pending until {settles} ({timing}) and cannot be booked."
+            )
+        elif status == "unavailable" and ("unavailable" not in lower or ad_id not in lower):
+            additions.append(
+                f"{item['ad_id']} ({item['region']}) {item['metric_name']} is unavailable at cutoff and excluded from funding."
+            )
+    if additions:
+        return rationale.rstrip() + " " + " ".join(additions)
+    return rationale
 
 
 class CampaignOrchestrator:
@@ -395,7 +534,27 @@ class CampaignOrchestrator:
         # 5. Creative inspection (copy, image provenance, video segments)
         creative_findings: list[dict[str, Any]] = []
         creative_recommendations: list[CreativeRecommendation] = []
-        client_ads = [a for a in ads if a.ad_source == "client"]
+        client_ads = [a for a in ads if a.ad_source == "campaign"]
+
+        q_lower = request.question.lower()
+        asks_creative = any(
+            kw in q_lower
+            for kw in (
+                "opening", "video", "creative", "timestamp", "test", "copy",
+                "headline", "cta", "offer", "image", "visual", "edit", "cut",
+                "variant", "recommend", "idea", "brief",
+            )
+        )
+        asks_test = any(
+            kw in q_lower
+            for kw in (
+                "propose", "test", "a/b", "experiment", "split", "what to test",
+                "follow-up", "followup", "compare", "comparison",
+            )
+        )
+
+        det_creative_recs: list[CreativeRecommendation] = []
+        image_findings_by_ad: dict[str, dict[str, Any]] = {}
 
         for ad in client_ads:
             copy_res = inspect_ad_copy(ad)
@@ -411,9 +570,9 @@ class CampaignOrchestrator:
                 vid_res = inspect_video(
                     ad_id=ad.ad_id,
                     media_path=ad.media_path,
-                    segment_metrics=ad_segments,
+                    segments=ad_segments,
                     as_of=request.as_of,
-                    live_llm=self.live_vision,
+                    visual_inspect=self.live_vision,
                 )
                 finding["video_exists"] = vid_res.asset.exists
                 finding["video_segments_count"] = len(vid_res.segment_analysis.segments)
@@ -424,10 +583,7 @@ class CampaignOrchestrator:
                         "timestamp_range": peak.timestamp_range,
                         "cta_clicks": peak.cta_clicks,
                     }
-                    if any(
-                        kw in request.question.lower()
-                        for kw in ("opening", "video", "creative", "timestamp", "test")
-                    ):
+                    if asks_creative:
                         rec_record = build_video_segment_recommendation(
                             vid_res,
                             proposed_change=(
@@ -435,7 +591,7 @@ class CampaignOrchestrator:
                             ),
                             expected_metric=request.objective,
                         )
-                        creative_recommendations.append(rec_record.to_creative_recommendation())
+                        det_creative_recs.append(rec_record.to_creative_recommendation())
             elif ad.media_path:
                 img_prov = inspect_image_asset(
                     ad_id=ad.ad_id,
@@ -443,7 +599,85 @@ class CampaignOrchestrator:
                     visual_inspect=self.live_vision,
                 )
                 finding["image_exists"] = img_prov.exists
+                image_findings_by_ad[ad.ad_id] = {
+                    "media_path": img_prov.media_path,
+                    "exists": img_prov.exists,
+                    "sha256": img_prov.sha256,
+                }
             creative_findings.append(finding)
+
+        # Fallback deterministic copy/image recommendations when creative is requested and no video rec was built
+        if asks_creative and not det_creative_recs and client_ads:
+            # Prefer copy diff between two client ads or client vs peer ad
+            peer_ads = [a for a in ads if a.ad_source == "peer"]
+            ref_pair: Optional[tuple[AdVariant, AdVariant]] = None
+            if len(client_ads) >= 2:
+                ref_pair = (client_ads[0], client_ads[1])
+            elif peer_ads:
+                ref_pair = (client_ads[0], peer_ads[0])
+
+            if ref_pair is not None:
+                base_ad, alt_ad = ref_pair
+                diff = compare_ad_copy(base_ad, alt_ad)
+                copy_line = base_ad.ad_copy or base_ad.cta or ""
+                if copy_line.strip():
+                    if "cta" in diff.changed_elements and alt_ad.cta:
+                        rec_rec = build_copy_recommendation(
+                            base_ad,
+                            element="CTA",
+                            copy_line=base_ad.cta or copy_line,
+                            proposed_change=f"Test '{alt_ad.cta}' CTA (as in {alt_ad.ad_id}) while holding copy and placement fixed.",
+                            expected_metric=request.objective,
+                        )
+                        det_creative_recs.append(rec_rec.to_creative_recommendation())
+                    elif "opening_hook" in diff.changed_elements and alt_ad.ad_copy:
+                        alt_hook = inspect_ad_copy(alt_ad).opening_hook or alt_ad.ad_copy[:80]
+                        rec_rec = build_copy_recommendation(
+                            base_ad,
+                            element="opening copy",
+                            copy_line=inspect_ad_copy(base_ad).opening_hook or copy_line,
+                            proposed_change=f"Test opening hook inspired by {alt_ad.ad_id} ('{alt_hook}') while holding CTA and audience fixed.",
+                            expected_metric=request.objective,
+                        )
+                        det_creative_recs.append(rec_rec.to_creative_recommendation())
+
+            if not det_creative_recs:
+                for ad in client_ads:
+                    img_info = image_findings_by_ad.get(ad.ad_id)
+                    if img_info and img_info["exists"] and img_info["media_path"]:
+                        rec_rec = build_image_recommendation(
+                            ad_id=ad.ad_id,
+                            media_path=img_info["media_path"],
+                            element="image visual",
+                            current_state=f"Current image asset {img_info['media_path']}",
+                            proposed_change="Test a clearer product/offer focal visual in the opening frame while holding copy and CTA fixed.",
+                            expected_metric=request.objective,
+                            reference=img_info["media_path"],
+                            sha256=img_info["sha256"],
+                        )
+                        det_creative_recs.append(rec_rec.to_creative_recommendation())
+                        break
+                    elif ad.ad_copy and ad.ad_copy.strip():
+                        rec_rec = build_copy_recommendation(
+                            ad,
+                            element="headline/copy",
+                            copy_line=inspect_ad_copy(ad).opening_hook or ad.ad_copy.strip(),
+                            proposed_change="Test a tighter value-proposition opening line while holding CTA, offer, and placement fixed.",
+                            expected_metric=request.objective,
+                        )
+                        det_creative_recs.append(rec_rec.to_creative_recommendation())
+                        break
+
+        creative_recommendations = list(det_creative_recs)
+
+        pending_unavailable = _collect_pending_and_unavailable(
+            request=request,
+            decision_metrics=decision_metrics,
+            outcomes=outcomes,
+            secondary_reports=secondary_reports,
+            deliveries=deliveries,
+            scopes_by_id=scopes_by_id,
+        )
 
         # 6. LLM reasoning (bounded by deterministic facts)
         llm_payload: dict[str, Any] = {
@@ -476,11 +710,11 @@ class CampaignOrchestrator:
                     format_segment_range(seg.segment_start_ms, seg.segment_end_ms).replace("\u2013", "-")
                 )
 
-        rationale = _build_deterministic_rationale(request, opt_result, completed_experiments)
+        llm_rationale: Optional[str] = None
         llm_evidence_refs: list[EvidenceRef] = []
         if llm_result.output is not None:
             if llm_result.output.rationale.strip():
-                rationale = llm_result.output.rationale.strip()
+                llm_rationale = llm_result.output.rationale.strip()
             if llm_result.output.creative_recommendations:
                 validated_llm_recs: list[CreativeRecommendation] = []
                 for rec in llm_result.output.creative_recommendations:
@@ -493,6 +727,19 @@ class CampaignOrchestrator:
                             allowed = valid_video_ranges.get(rec.ad_variant_id or "", set())
                             if norm_ref not in allowed:
                                 continue
+                        # If reference is a media/... path, verify it exists (handling carousel newline paths)
+                        if rec.reference.strip().startswith("media/"):
+                            ref_path = DATASET_DIR / rec.reference.strip()
+                            if not ref_path.exists():
+                                ad_obj = ads_by_id.get(rec.ad_variant_id or "")
+                                valid_lines = [
+                                    ln.strip()
+                                    for ln in ((ad_obj.media_path if ad_obj else "") or "").splitlines()
+                                    if ln.strip() and (DATASET_DIR / ln.strip()).exists()
+                                ]
+                                rec = rec.model_copy(
+                                    update={"reference": valid_lines[0] if valid_lines else None}
+                                )
                     rec_source_id = getattr(rec, "source_id", None)
                     if rec_source_id and rec_source_id not in evidence:
                         if rec.ad_variant_id and rec.ad_variant_id in evidence:
@@ -519,6 +766,52 @@ class CampaignOrchestrator:
             for ref in llm_result.output.additional_evidence_refs:
                 if ref.source_id in evidence:
                     llm_evidence_refs.append(ref)
+
+        # Deterministic proposed test fallback when question/evidence warrants a test and none was added
+        has_proposed = any(c.status == "proposed" for c in comparisons)
+        if not has_proposed and (asks_test or pending_unavailable or creative_recommendations):
+            varied_item = (
+                [creative_recommendations[0].element]
+                if creative_recommendations
+                else ["single creative or placement variable"]
+            )
+            ctrl_arm = "current variant"
+            trt_arm = (
+                creative_recommendations[0].proposed_change[:48].rstrip(".")
+                if creative_recommendations
+                else "proposed variant"
+            )
+            design = build_proposed_test_design(
+                request=request,
+                hypothesis="Isolate a single variable to resolve remaining performance or constraint uncertainty.",
+                control_arm=ctrl_arm,
+                treatment_arm=trt_arm,
+                varied=varied_item,
+                held_fixed=["audience", "placement", "offer", "CTA", "spend"],
+                decision_rule=(
+                    f"Switch if treatment improves {request.objective} on {request.success_event} "
+                    f"while {request.secondary_metric} stays {request.secondary_operator} "
+                    f"{request.secondary_limit_pct:g}% after both arms settle."
+                ),
+                evidence_gap="Resolves remaining creative or unconfirmed-metric uncertainty.",
+                unallocated_budget_usd=opt_result.unallocated_budget_usd,
+            )
+            comparisons.append(design.to_comparison_item())
+
+        rationale = (
+            llm_rationale
+            if llm_rationale
+            else _build_deterministic_rationale(
+                request,
+                opt_result,
+                completed_experiments,
+                pending_unavailable=pending_unavailable,
+                comparisons=comparisons,
+                creative_recs=creative_recommendations,
+            )
+        )
+        rationale = _enrich_rationale_if_needed(rationale, pending_unavailable)
+        rationale = " ".join(rationale.split())
 
         # 7. EvidenceRef assembly & validation
         det_refs = _build_deterministic_evidence_refs(

@@ -170,7 +170,7 @@ class TokenTracker:
                 models.append(c.model_name)
             call_count += c.call_count
             if c.cache_hit:
-                cache_hits += c.call_count
+                cache_hits += max(1, c.call_count)
             input_tokens += c.input_tokens
             output_tokens += c.output_tokens
             total_tokens += c.total_tokens if c.total_tokens is not None else (c.input_tokens + c.output_tokens)
@@ -229,7 +229,7 @@ class TokenTracker:
                     provider=provider,
                     model_name=model_name,
                     call_count=sum(c.call_count for c in group),
-                    cache_hits=sum(c.call_count for c in group if c.cache_hit),
+                    cache_hits=sum(max(1, c.call_count) for c in group if c.cache_hit),
                     input_tokens=sum(c.input_tokens for c in group),
                     output_tokens=sum(c.output_tokens for c in group),
                     total_tokens=sum(
@@ -254,7 +254,7 @@ class TokenTracker:
         return {
             "case_count": case_count,
             "call_count": sum(c.call_count for c in calls_snapshot),
-            "cache_hits": sum(c.call_count for c in calls_snapshot if c.cache_hit),
+            "cache_hits": sum(max(1, c.call_count) for c in calls_snapshot if c.cache_hit),
             "input_tokens": sum(c.input_tokens for c in calls_snapshot),
             "output_tokens": sum(c.output_tokens for c in calls_snapshot),
             "total_tokens": sum(

@@ -108,6 +108,10 @@ def test_orchestrator_run_case_01_deterministic(tmp_path: Path) -> None:
     assert alloc_map == {("ad_13", "scope_29"): 110.0, ("ad_12", "scope_110"): 55.0}
     assert out.unallocated_budget_usd == 15.0
     assert any(c.comparison_id == "ab-test_01" and c.status == "analyzed" for c in out.comparisons_json)
+    assert any(c.comparison_id is None and c.status == "proposed" for c in out.comparisons_json)
+    assert any(r.ad_variant_id == "ad_13" and r.reference == "00:03\u201300:04" for r in out.creative_recommendations_json)
+    assert "2026-06-08" in out.rationale
+    assert "\n" not in out.rationale
     assert len(out.evidence_refs_json) > 0
 
     trace_file = traces_dir / "case_01.json"
@@ -152,6 +156,26 @@ def test_orchestrator_batch_error_isolation(tmp_path: Path, monkeypatch) -> None
     assert batch.failed_count == 1
     assert "case_bad" in batch.failed_cases
     assert (tmp_path / "traces" / "case_bad.json").is_file()
+
+
+def test_orchestrator_creative_copy_and_carousel_grounding(tmp_path: Path) -> None:
+    from code.ingestion.csv_loader import load_marketing_requests
+
+    scored = {r.case_id: r for r in load_marketing_requests()}
+    case_303 = scored["case_303"]
+
+    orchestrator = CampaignOrchestrator(
+        trace_logger=TraceLogger(traces_dir=tmp_path / "traces"),
+        token_tracker=TokenTracker(),
+        live_llm=False,
+    )
+    out = orchestrator.run_case(case_303)
+    assert out.case_id == "case_303"
+    assert "\n" not in out.rationale
+    for rec in out.creative_recommendations_json:
+        if rec.reference and rec.reference.startswith("media/"):
+            from code.config import DATASET_DIR
+            assert (DATASET_DIR / rec.reference).exists()
 
 
 def test_cli_inspect_validate_and_run_samples(tmp_path: Path) -> None:
